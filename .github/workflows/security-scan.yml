@@ -1,0 +1,36 @@
+name: DevSecOps Security Pipeline
+
+on:
+  push:
+    branches: [ "main", "feature/*" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. Code aus dem Repo auschecken
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Semgrep SAST Scan ausführen
+      - name: Run Semgrep Scan
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: auto
+
+      # 3. Docker Image bauen für den Trivy Scan
+      - name: Build Docker Image
+        run: docker build -t devsecops-test-app:${{ github.sha }} .
+
+      # 4. Trivy Container Schwachstellen-Scan ausführen
+      - name: Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'devsecops-test-app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '0' # Auf '1' stellen, wenn die Pipeline bei Funden fehlschlagen soll
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
