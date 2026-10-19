@@ -37,3 +37,11 @@ jobs:
           exit-code: '0' # Auf '1' stellen, wenn die Pipeline bei Funden fehlschlagen soll
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+
+      # 5. NEU: Checkov IaC & Config Scan
+      - name: Run Checkov Scanner
+        uses: bridgecrewio/checkov-action@master
+        with:
+          framework: dockerfile,github_actions # Scannt Dockerfile und Workflows
+          output_format: cli
+          soft_fail: true # Setze auf false, wenn die Pipeline bei Fehlern fehlschlagen soll
