@@ -59,3 +59,4 @@ jobs:
         with:
           target: 'http://localhost:5000/'
           fail_action: false # Auf true stellen, wenn Warnungen die Pipeline stoppen sollen
+          automatic_issues_off: true # Verhindert, dass ZAP versucht, eigenhändig Issues zu erstellen
