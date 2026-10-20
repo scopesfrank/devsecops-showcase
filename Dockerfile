@@ -6,7 +6,8 @@ WORKDIR /app
 
 # Abhängigkeiten kopieren und installieren
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir --upgrade jaraco.context wheel
 
 # Anwendungscode übertragen
 COPY app.py .
