@@ -14,6 +14,8 @@ RUN pip install --no-cache-dir -r requirements.txt && \
 
 # Anwendungscode übertragen
 COPY app.py .
+COPY robots.txt /app
+COPY sitemap.xml /app
 
 # Besitzrechte auf den App-Ordner an den User übergeben
 RUN chown -R appuser:appuser /app
