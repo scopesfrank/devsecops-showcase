@@ -1,5 +1,6 @@
 # Absichtlich älteres Base-Image für spätere CVE-Scans (Tag 12/13)
-FROM python:3.9-slim
+# FROM python:3.9-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
