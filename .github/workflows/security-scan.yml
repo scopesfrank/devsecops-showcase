@@ -34,7 +34,7 @@ jobs:
         with:
           image-ref: 'devsecops-test-app:${{ github.sha }}'
           format: 'table'
-          exit-code: '0' # Auf '1' stellen, wenn die Pipeline bei Funden fehlschlagen soll
+          exit-code: '1' # Auf '1' stellen, wenn die Pipeline bei Funden fehlschlagen soll
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
 
@@ -44,7 +44,7 @@ jobs:
         with:
           framework: dockerfile,github_actions # Scannt Dockerfile und Workflows
           output_format: cli
-          soft_fail: true # Setze auf false, wenn die Pipeline bei Fehlern fehlschlagen soll
+          soft_fail: false # Setze auf false, wenn die Pipeline bei Fehlern fehlschlagen soll
 
       # 6. App im Hintergrund für den DAST-Scan starten
       - name: Start Test App Container
@@ -58,5 +58,5 @@ jobs:
         uses: zaproxy/action-baseline@v0.12.0
         with:
           target: 'http://localhost:5000/'
-          fail_action: false # Auf true stellen, wenn Warnungen die Pipeline stoppen sollen
+          fail_action: true # Auf true stellen, wenn Warnungen die Pipeline stoppen sollen
           automatic_issues_off: true # Verhindert, dass ZAP versucht, eigenhändig Issues zu erstellen
