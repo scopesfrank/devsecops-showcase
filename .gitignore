@@ -1,3 +1,7 @@
 geheim.key
 privat/
 epic.fails
+.venv/
+__pycache__/
+*.pyc
+users.db
