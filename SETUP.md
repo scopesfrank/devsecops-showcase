@@ -4,8 +4,9 @@ Diese Anwendung ist eine **absichtlich verwundbare** Flask-Demo für DevSecOps-�
 Zweck: eine App mit bekannten, reproduzierbaren Schwachstellen, gegen die die
 Security-Pipeline (Semgrep / Trivy / Checkov) und manuelle Checks laufen.
 
-> ⚠️ **Nur lokal / Lernumgebung.** Nicht ins Internet stellen. Enthält bewusst
-> Sicherheitslücken und in `app.py` ein Beispiel-Secret.
+> ⚠️ **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und
+> ein Dummy-Secret. Die Anwendung nur lokal ausführen - niemals produktiv einsetzen oder
+> öffentlich erreichbar deployen.
 
 ## Anwendung starten
 

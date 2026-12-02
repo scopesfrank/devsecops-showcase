@@ -5,7 +5,8 @@ Das Repo zeigt den DevSecOps-Loop end-to-end: verwundbare Anwendung -> Pipeline 
 die Lücken -> Gate blockiert den Merge.
 
 > **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und ein
-> Beispiel-Secret. Nicht produktiv einsetzen, nicht ins offene Internet stellen.
+> Dummy-Secret. Die Anwendung nur lokal ausführen - niemals produktiv einsetzen oder
+> öffentlich erreichbar deployen.
 
 ## Was das Repo demonstriert
 
