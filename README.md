@@ -1,0 +1,82 @@
+# devsecops-showcase
+
+Absichtlich **verwundbare** Flask-Demo-App mit einer vollständigen Security-Pipeline.
+Das Repo zeigt den DevSecOps-Loop end-to-end: verwundbare Anwendung -> Pipeline findet
+die Lücken -> Gate blockiert den Merge.
+
+> **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und ein
+> Beispiel-Secret. Nicht produktiv einsetzen, nicht ins offene Internet stellen.
+
+## Was das Repo demonstriert
+
+- **SAST** mit [Semgrep](https://semgrep.dev) (offizielles `semgrep/semgrep`-Image)
+- **Container-CVE-Scan** mit [Trivy](https://trivy.dev)
+- **IaC-/Config-Scan** mit [Checkov](https://www.checkov.io) (Dockerfile + Workflows)
+- **Secret-Scanning** mit [gitleaks](https://gitleaks.io) als `pre-commit`-Hook
+- **CI-Gates**: Findings ab CRITICAL/HIGH lassen den Build fehlschlagen
+- **Supply-Chain-Härtung**: alle Actions auf unveränderliche Commit-SHAs gepinnt,
+  minimale Token-Permissions (`contents: read`)
+
+## Struktur
+
+```
+app.py                                  # absichtlich verwundbare Flask-App
+requirements.txt
+Dockerfile                              # bewusst älteres Base-Image (CVE-Material)
+.github/workflows/security-scan.yml     # Semgrep + Trivy + Checkov
+.pre-commit-config.yaml                 # gitleaks
+.gitleaks.toml                          # Allowlist für das Demo-Secret
+```
+
+## Bewusste Schwachstellen (Lehrzweck)
+
+| ID | Beschreibung | CWE |
+|----|--------------|-----|
+| V1 | Hartcodiertes Admin-Secret in `app.py` | CWE-798 |
+| V2 | SQL-Injection via String-Formatierung in `/user` | CWE-89 |
+| V3 | `debug=True` und Binden an eine externe Adresse in `app.run` | CWE-489 / CWE-668 |
+
+Verifiziert: `/user?name=' OR '1'='1` liefert alle Zeilen (inkl. `admin`).
+
+## Lokal starten
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate     # Windows (Git Bash); Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+# -> http://127.0.0.1:5000
+```
+
+Endpunkte:
+
+- `GET /` - Health/Info
+- `GET /user?name=<username>` - Nutzerabfrage (bewusst per String-Konkatenation)
+
+## Pipeline
+
+`.github/workflows/security-scan.yml` laeuft bei Push auf `main`/`feature/*` und bei
+Pull Requests gegen `main`. Zwei Jobs:
+
+1. **SAST (Semgrep)** - `semgrep scan --config auto --error`
+2. **Container & IaC (Trivy, Checkov)** - Docker-Build, Image-CVE-Scan, IaC-Scan
+
+Alle Drittanbieter-Actions sind auf Commit-SHAs gepinnt (kein `@master`, keine beweglichen
+Tags) - das verhindert Tag-Mutation-Angriffe auf die CI-Kette.
+
+## Der Build ist absichtlich rot
+
+Da die App bewusst verwundbar ist, findet die Pipeline die Lücken und die Gates schlagen
+fehl. Genau das ist das Ziel der Demo: der Nachweis, dass die Pipeline greift. Wer eine
+gruene Pipeline braucht, entfernt die Schwachstellen in `app.py` (parametrisierte Queries,
+Secret aus der Umgebung, `debug=False`, Binden an `127.0.0.1`).
+
+## pre-commit (lokal)
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
+Der gitleaks-Hook blockiert versehentliche Secret-Commits. Das beabsichtigte Demo-Secret
+in `app.py` ist per `.gitleaks.toml` explizit ausgenommen.
