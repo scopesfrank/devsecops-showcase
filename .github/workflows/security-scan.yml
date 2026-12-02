@@ -47,7 +47,10 @@ jobs:
           severity: 'CRITICAL,HIGH'
 
       # Gate: IaC-/Workflow-Funde blockieren.
+      # !cancelled(): auch dann laufen, wenn Trivy vorher fehlschlaegt -
+      # so erscheinen die Ergebnisse aller drei Scanner im selben Lauf.
       - name: Run Checkov Scanner
+        if: ${{ !cancelled() }}
         uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
         with:
           framework: dockerfile,github_actions
