@@ -1,8 +1,12 @@
 # devsecops-showcase
 
+[![DevSecOps Security Pipeline](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml/badge.svg)](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml)
+![CI-Status: absichtlich rot](https://img.shields.io/badge/CI-absichtlich%20rot-red)
+
 Absichtlich **verwundbare** Flask-Demo-App mit einer vollständigen Security-Pipeline.
 Das Repo zeigt den DevSecOps-Loop end-to-end: verwundbare Anwendung -> Pipeline findet
-die Lücken -> Gate blockiert den Merge.
+die Lücken -> Gate blockiert den Merge. Die CI-Checks stehen bewusst rot - die Gates
+finden die absichtlichen Schwachstellen (Details unter "Der Build ist absichtlich rot").
 
 > **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und ein
 > Dummy-Secret. Die Anwendung nur lokal ausführen - niemals produktiv einsetzen oder
