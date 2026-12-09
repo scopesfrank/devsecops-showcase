@@ -1,0 +1,18 @@
+geheim.key
+privat/
+epic.fails
+.venv/
+__pycache__/
+*.pyc
+users.db
+
+# Secrets / DB / Cache (Release-Gate Pflicht-Patterns)
+.env
+*.key
+*.pem
+*.sqlite
+*.db
+.pytest_cache/
+dist/
+build/
+coverage/
