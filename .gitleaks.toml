@@ -1,0 +1,10 @@
+# gitleaks-Konfiguration.
+# Standard-Regelsatz beibehalten und nur das beabsichtigte Demo-Secret ausnehmen.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Beabsichtigtes Demo-Secret in app.py (Lernzweck, kein echtes Credential)"
+regexTarget = "match"
+regexes = ['''DEV_SECRET_SUPERADMIN_KEY_2026_DO_NOT_LEAK''']

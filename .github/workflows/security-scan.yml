@@ -1,0 +1,58 @@
+name: DevSecOps Security Pipeline
+
+on:
+  push:
+    branches: [ "main", "feature/*" ]
+  pull_request:
+    branches: [ "main" ]
+
+# Minimale Token-Rechte: nur Lesezugriff auf den Code.
+permissions:
+  contents: read
+
+jobs:
+  # --- Job 1: Statische Codeanalyse (SAST) ---
+  sast:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      # --error: Findings ab der Standard-Schwelle lassen den Job fehlschlagen (Gate).
+      - name: Run Semgrep
+        run: semgrep scan --config auto --error
+
+  # --- Job 2: Container-CVEs und IaC/Config ---
+  container-and-iac:
+    name: Container & IaC (Trivy, Checkov)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Build Docker Image
+        run: docker build -t devsecops-test-app:${{ github.sha }} .
+
+      # Gate: CRITICAL/HIGH blockieren den Merge.
+      - name: Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        with:
+          image-ref: 'devsecops-test-app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+
+      # Gate: IaC-/Workflow-Funde blockieren.
+      # !cancelled(): auch dann laufen, wenn Trivy vorher fehlschlaegt -
+      # so erscheinen die Ergebnisse aller drei Scanner im selben Lauf.
+      - name: Run Checkov Scanner
+        if: ${{ !cancelled() }}
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
+        with:
+          framework: dockerfile,github_actions
+          output_format: cli
+          soft_fail: false
