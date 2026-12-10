@@ -5,6 +5,8 @@
 [![DevSecOps Security Pipeline](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml/badge.svg)](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml)
 ![CI status: intentionally red](https://img.shields.io/badge/CI-absichtlich%20rot-red)
 
+Docs: [architecture](docs/ARCHITECTURE.md) · [threat model](docs/THREAT_MODEL.md) · [testing](docs/TESTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+
 An intentionally **vulnerable** Flask demo app with a complete security pipeline.
 The repo demonstrates the DevSecOps loop end-to-end: vulnerable application -> pipeline finds
 the gaps -> gate blocks the merge. The CI checks are deliberately red - the gates
