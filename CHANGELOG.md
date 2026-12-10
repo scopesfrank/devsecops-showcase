@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `app.py`: the three intentional vulnerabilities are declared as documented `# nosemgrep`
-  suppressions, so the CI pipeline is green while still failing on any *new* finding.
+  suppressions, so the SAST gate is green while still failing on any *new* finding.
+- The Trivy container CVE scan is now report-only (`exit-code: 0`): the intentionally
+  outdated base image / pinned old deps would otherwise keep the build permanently red.
 - Docs (README, README.de, ARCHITECTURE, SECURITY, TESTING) updated from "intentionally red"
-  to the documented-suppression model.
+  to the documented-suppression / report-only model.
 
 ## [0.1.0] - 2026-12-10
 Initial public snapshot (sanitized). The repository does not contain the original private

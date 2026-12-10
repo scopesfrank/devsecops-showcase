@@ -21,7 +21,7 @@ Scanner läuft weiter und blockiert jedes *neue* Finding (Details unter
 - **Container-CVE-Scan** mit [Trivy](https://trivy.dev)
 - **IaC-/Config-Scan** mit [Checkov](https://www.checkov.io) (Dockerfile + Workflows)
 - **Secret-Scanning** mit [gitleaks](https://gitleaks.io) als `pre-commit`-Hook
-- **CI-Gates**: Findings ab CRITICAL/HIGH lassen den Build fehlschlagen
+- **CI-Gates**: SAST-Findings lassen den Build fehlschlagen; der Container-CVE-Scan laeuft report-only (siehe unten)
 - **Supply-Chain-Härtung**: alle Actions auf unveränderliche Commit-SHAs gepinnt,
   minimale Token-Permissions (`contents: read`)
 
@@ -67,7 +67,7 @@ Endpunkte:
 Pull Requests gegen `main`. Zwei Jobs:
 
 1. **SAST (Semgrep)** - `semgrep scan --config auto --error`
-2. **Container & IaC (Trivy, Checkov)** - Docker-Build, Image-CVE-Scan, IaC-Scan
+2. **Container & IaC (Trivy, Checkov)** - Docker-Build, Image-CVE-Scan (report-only), IaC-Scan
 
 Alle Drittanbieter-Actions sind auf Commit-SHAs gepinnt (kein `@master`, keine beweglichen
 Tags) - das verhindert Tag-Mutation-Angriffe auf die CI-Kette.
@@ -82,7 +82,15 @@ Pipeline bei jedem Push/PR laeuft und bei jedem *neuen* Finding fehlschlaegt.
 Nachweis, dass das Gate noch greift: einen `# nosemgrep`-Marker entfernen und pushen -
 Semgrep laesst den Build fehlschlagen. Um die Schwachstellen ganz zu entfernen, `app.py`
 haerten (parametrisierte Queries, Secret aus der Umgebung, `debug=False`, Binden an
-`127.0.0.1`) und die Suppression-Marker entfernen.
+`[IP]`) und die Suppression-Marker entfernen.
+
+### Container-CVE-Scan ist report-only
+
+Das Basis-Image (`python:3.9-slim`) und die gepinnten Alt-Abhaengigkeiten sind bewusst
+veraltet, um reproduzierbar CVEs zu erzeugen - das ist Teil der Demo. Das Trivy-Gate ist
+daher **report-only** (`exit-code: 0`): es schreibt jede CVE ins Job-Log, laesst den Build
+aber nicht fehlschlagen. Harter Merge-Blocker ist der SAST-Job (Semgrep), der bei jedem
+Finding fehlschlaegt, das keine dokumentierte Ausnahme ist.
 
 ## pre-commit (lokal)
 

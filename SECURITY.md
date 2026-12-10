@@ -19,6 +19,7 @@ configuration itself), please report it privately via
 
 ## Intent of the pipeline
 
-The CI runs the scanners on every push/PR. The three intentional weaknesses are declared
-as documented `# nosemgrep` suppressions, so `main` is **green**; the gate still fails the
-build on any *new* finding. See the README ("Intentional findings - documented suppressions").
+The CI runs the scanners on every push/PR. The SAST gate (Semgrep) fails the build on any
+finding that is not a documented `# nosemgrep` suppression. The container CVE scan (Trivy)
+is report-only: the intentionally outdated base image would otherwise keep the build
+permanently red. See the README ("Intentional findings - documented suppressions").

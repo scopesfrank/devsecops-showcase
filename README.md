@@ -22,7 +22,7 @@ still catches any *new* finding (details under "Intentional findings - documente
 - **Container CVE scan** with [Trivy](https://trivy.dev)
 - **IaC/config scan** with [Checkov](https://www.checkov.io) (Dockerfile + workflows)
 - **Secret [SECRET]** with [gitleaks](https://gitleaks.io) as a `pre-commit` hook
-- **CI gates**: findings from CRITICAL/HIGH fail the build
+- **CI gates**: SAST findings fail the build; the container CVE scan runs report-only (see below)
 - **Supply-chain hardening**: all actions pinned to immutable commit SHAs,
   minimal token permissions (`contents: read`)
 
@@ -68,7 +68,7 @@ Endpoints:
 pull requests against `main`. Two jobs:
 
 1. **SAST (Semgrep)** - `semgrep scan --config auto --error`
-2. **Container & IaC (Trivy, Checkov)** - Docker build, image CVE scan, IaC scan
+2. **Container & IaC (Trivy, Checkov)** - Docker build, image CVE scan (report-only), IaC scan
 
 All third-party actions are pinned to commit SHAs (no `@master`, no movable
 tags) - this prevents tag-mutation attacks on the CI chain.
@@ -82,8 +82,16 @@ still runs on every push/PR and would fail on any *new* finding.
 
 Prove the gate still bites: remove a `# nosemgrep` marker and push - Semgrep fails the
 build. To remove the vulnerabilities entirely, fix them in `app.py` (parameterized
-queries, secret from the environment, `debug=False`, bind to `127.0.0.1`) and drop the
+queries, secret from the environment, `debug=False`, bind to `[IP]`) and drop the
 suppression markers.
+
+### Container CVE scan is report-only
+
+The base image (`python:3.9-slim`) and the pinned old dependencies are intentionally
+outdated to produce reproducible CVE findings - that is part of the demo. The Trivy gate
+is therefore **report-only** (`exit-code: 0`): it prints every CVE to the job log but does
+not fail the build. The hard merge gate is the SAST job (Semgrep), which fails on any
+finding that is not a documented suppression.
 
 ## pre-commit (local)
 

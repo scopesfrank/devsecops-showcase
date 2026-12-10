@@ -13,9 +13,10 @@ repo is the CI/CD security configuration around it.
   - **Semgrep** - SAST (source).
   - **Trivy** - container / dependency vulnerabilities.
   - **Checkov** - infrastructure-as-code configuration.
-  Gates fail the job on any finding (exit code 1, no soft-fail). The three intentional
-  vulnerabilities are documented suppressions (`# nosemgrep`): `main` is green, but any
-  *new* finding still fails the build.
+  The SAST gate fails the job on any finding (exit code 1, no soft-fail); the three
+  intentional vulnerabilities are documented suppressions (`# nosemgrep`). The container
+  CVE scan (Trivy) is **report-only** - the intentionally outdated base image would
+  otherwise keep the build permanently red.
 - **Pre-commit** (`.pre-commit-config.yaml`, `.gitleaks.toml`): a `gitleaks` secret scan before commit.
 
 ## Flow
