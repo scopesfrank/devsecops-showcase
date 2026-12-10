@@ -78,7 +78,7 @@ fehl. Genau das ist das Ziel der Demo: der Nachweis, dass die Pipeline greift. W
 gruene Pipeline braucht, entfernt die Schwachstellen in `app.py` (parametrisierte Queries,
 Secret aus der Umgebung, `debug=False`, Binden an `[IP]`).
 
-▶ Nachweis, dass es läuft: [der CI-Lauf auf `main`, der wie beabsichtigt fehlschlug](https://github.com/scopesfrank/devsecops-showcase/actions/runs/48314486559) — Semgrep (SAST) und das Trivy/Checkov-Gate blockieren beide den Merge.
+▶ Nachweis, dass es läuft: [der CI-Lauf auf `main`, der wie beabsichtigt fehlschlug](https://github.com/scopesfrank/devsecops-showcase/actions/runs/48314486559) - Semgrep (SAST) und das Trivy/Checkov-Gate blockieren beide den Merge.
 
 ## pre-commit (lokal)
 

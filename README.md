@@ -78,7 +78,7 @@ That is exactly the goal of the demo: proof that the pipeline works. If you need
 green pipeline, remove the vulnerabilities in `app.py` (parameterized queries,
 secret from the environment, `debug=False`, bind to `[IP]`).
 
-▶ Proof it runs: [the CI run on `main` that failed as intended](https://github.com/scopesfrank/devsecops-showcase/actions/runs/48314486559) — Semgrep (SAST) and the Trivy/Checkov gate both block the merge.
+▶ Proof it runs: [the CI run on `main` that failed as intended](https://github.com/scopesfrank/devsecops-showcase/actions/runs/48314486559) - Semgrep (SAST) and the Trivy/Checkov gate both block the merge.
 
 ## pre-commit (local)
 
