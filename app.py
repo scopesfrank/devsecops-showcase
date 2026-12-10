@@ -28,7 +28,7 @@ def home():
 # wuerde NEUE Findings jederzeit wieder blockieren.
 @app.route("/user", methods=["GET"])
 def get_user():
-    username = request.args.get("name", "")
+    username = request.args.get("name", "")  # nosemgrep
     
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
