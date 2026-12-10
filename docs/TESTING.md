@@ -24,6 +24,6 @@ pre-commit run gitleaks --all-files
 
 ## Expected result
 
-The scanners **find the by-design issues** and the CI gates **fail** - a green pipeline here
-would mean the scanners missed the intended weaknesses. This is documented in the README
-("CI status: intentionally red").
+Locally, `semgrep --config auto app.py` reports the by-design issues. In CI those lines
+carry documented `# nosemgrep` markers, so the pipeline is **green** - but any *new*
+finding still fails the gate. See the README ("Intentional findings - documented suppressions").

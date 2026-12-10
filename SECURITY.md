@@ -19,5 +19,6 @@ configuration itself), please report it privately via
 
 ## Intent of the pipeline
 
-The CI gates are **supposed** to fail - a green pipeline here would mean the scanners did not
-detect the by-design issues. See the README for the "intentionally red" note.
+The CI runs the scanners on every push/PR. The three intentional weaknesses are declared
+as documented `# nosemgrep` suppressions, so `main` is **green**; the gate still fails the
+build on any *new* finding. See the README ("Intentional findings - documented suppressions").

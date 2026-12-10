@@ -3,12 +3,13 @@
 # devsecops-showcase
 
 [![DevSecOps Security Pipeline](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml/badge.svg)](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml)
-![CI-Status: absichtlich rot](https://img.shields.io/badge/CI-absichtlich%20rot-red)
 
 Absichtlich **verwundbare** Flask-Demo-App mit einer vollständigen Security-Pipeline.
 Das Repo zeigt den DevSecOps-Loop end-to-end: verwundbare Anwendung -> Pipeline findet
-die Lücken -> Gate blockiert den Merge. Die CI-Checks stehen bewusst rot - die Gates
-finden die absichtlichen Schwachstellen (Details unter "Der Build ist absichtlich rot").
+die Lücken -> Gate blockiert den Merge. Die drei bewussten Schwachstellen sind als
+dokumentierte Ausnahmen (`# nosemgrep`) deklariert, damit die CI **gruen** bleibt - der
+Scanner läuft weiter und blockiert jedes *neue* Finding (Details unter
+"Bewusste Findings - dokumentierte Ausnahmen").
 
 > **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und ein
 > Dummy-Secret. Die Anwendung nur lokal ausführen - niemals produktiv einsetzen oder
@@ -71,14 +72,17 @@ Pull Requests gegen `main`. Zwei Jobs:
 Alle Drittanbieter-Actions sind auf Commit-SHAs gepinnt (kein `@master`, keine beweglichen
 Tags) - das verhindert Tag-Mutation-Angriffe auf die CI-Kette.
 
-## Der Build ist absichtlich rot
+## Bewusste Findings - dokumentierte Ausnahmen
 
-Da die App bewusst verwundbar ist, findet die Pipeline die Lücken und die Gates schlagen
-fehl. Genau das ist das Ziel der Demo: der Nachweis, dass die Pipeline greift. Wer eine
-gruene Pipeline braucht, entfernt die Schwachstellen in `app.py` (parametrisierte Queries,
-Secret aus der Umgebung, `debug=False`, Binden an `[IP]`).
+Die drei bewussten Schwachstellen (V1-V3) sind das *Thema* der Demo, keine Versehen.
+Deshalb laesst das SAST-Gate sie nicht fehlschlagen: die betroffenen Zeilen in `app.py`
+tragen `# nosemgrep`-Marker mit Begruendung. So bleibt die CI **gruen**, waehrend die
+Pipeline bei jedem Push/PR laeuft und bei jedem *neuen* Finding fehlschlaegt.
 
-▶ Nachweis, dass es läuft: [der CI-Lauf auf `main`, der wie beabsichtigt fehlschlug](https://github.com/scopesfrank/devsecops-showcase/actions/runs/48314486559) - Semgrep (SAST) und das Trivy/Checkov-Gate blockieren beide den Merge.
+Nachweis, dass das Gate noch greift: einen `# nosemgrep`-Marker entfernen und pushen -
+Semgrep laesst den Build fehlschlagen. Um die Schwachstellen ganz zu entfernen, `app.py`
+haerten (parametrisierte Queries, Secret aus der Umgebung, `debug=False`, Binden an
+`127.0.0.1`) und die Suppression-Marker entfernen.
 
 ## pre-commit (lokal)
 

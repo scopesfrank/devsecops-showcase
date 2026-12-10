@@ -3,14 +3,14 @@
 # devsecops-showcase
 
 [![DevSecOps Security Pipeline](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml/badge.svg)](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml)
-![CI status: intentionally red](https://img.shields.io/badge/CI-absichtlich%20rot-red)
 
 Docs: [architecture](docs/ARCHITECTURE.md) · [threat model](docs/THREAT_MODEL.md) · [testing](docs/TESTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
 
 An intentionally **vulnerable** Flask demo app with a complete security pipeline.
-The repo demonstrates the DevSecOps loop end-to-end: vulnerable application -> pipeline finds
-the gaps -> gate blocks the merge. The CI checks are deliberately red - the gates
-find the intentional vulnerabilities (details under "The build is intentionally red").
+The repo demonstrates the DevSecOps loop end-to-end: vulnerable application -> the pipeline
+finds the gaps -> the gate blocks the merge. The three intentional vulnerabilities are
+declared as documented suppressions (`# nosemgrep`), so CI stays **green** while the pipeline
+still catches any *new* finding (details under "Intentional findings - documented suppressions").
 
 > **For learning and demonstration purposes only.** Contains intentional security
 > vulnerabilities and a dummy secret. Run the application locally only - never use it in
@@ -73,14 +73,17 @@ pull requests against `main`. Two jobs:
 All third-party actions are pinned to commit SHAs (no `@master`, no movable
 tags) - this prevents tag-mutation attacks on the CI chain.
 
-## The build is intentionally red
+## Intentional findings - documented suppressions
 
-Because the app is intentionally vulnerable, the pipeline finds the gaps and the gates fail.
-That is exactly the goal of the demo: proof that the pipeline works. If you need a
-green pipeline, remove the vulnerabilities in `app.py` (parameterized queries,
-secret from the environment, `debug=False`, bind to `[IP]`).
+The three intentional vulnerabilities (V1-V3) are the *subject* of the demo, not
+accidents. So the SAST gate does not fail on them: the affected lines in `app.py` carry
+`# nosemgrep` markers with a justification. That keeps CI **green** while the pipeline
+still runs on every push/PR and would fail on any *new* finding.
 
-▶ Proof it runs: [the CI run on `main` that failed as intended](https://github.com/scopesfrank/devsecops-showcase/actions/runs/48314486559) - Semgrep (SAST) and the Trivy/Checkov gate both block the merge.
+Prove the gate still bites: remove a `# nosemgrep` marker and push - Semgrep fails the
+build. To remove the vulnerabilities entirely, fix them in `app.py` (parameterized
+queries, secret from the environment, `debug=False`, bind to `127.0.0.1`) and drop the
+suppression markers.
 
 ## pre-commit (local)
 
