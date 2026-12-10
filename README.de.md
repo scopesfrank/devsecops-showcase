@@ -89,3 +89,9 @@ pre-commit install
 
 Der gitleaks-Hook blockiert versehentliche Secret-Commits. Das beabsichtigte Demo-Secret
 in `app.py` ist per `.gitleaks.toml` explizit ausgenommen.
+
+##
+
+## Entwicklung & Provenienz
+
+Dieses Projekt wurde aus Sicherheitsgründen zunächst in einer isolierten lokalen Umgebung entwickelt. Das öffentliche Repository startet mit einem bereinigten Snapshot; es enthält nicht die ursprüngliche private Commit-Historie. Die Weiterentwicklung erfolgt inkrementell in diesem Repository - mit öffentlicher CI, signierten Commits und Release-Tags. Alle Secrets und umgebungsspezifischen Daten wurden vor der Veröffentlichung entfernt.

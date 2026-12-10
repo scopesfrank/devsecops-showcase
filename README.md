@@ -89,3 +89,9 @@ pre-commit install
 
 The gitleaks hook blocks accidental secret [SECRET] The intended demo secret
 in `app.py` is explicitly excluded via `.gitleaks.toml`.
+
+##
+
+## Development & provenance
+
+This project was initially developed in an isolated local environment for security reasons. The public repository starts with a sanitized snapshot; it does not contain the original private commit history. Future development is done incrementally in this repository with public CI, signed commits, and release tags. All secrets and environment-specific data were removed before publication.
