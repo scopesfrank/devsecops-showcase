@@ -53,7 +53,7 @@ python -m venv .venv
 source .venv/Scripts/activate     # Windows (Git Bash); Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-# -> http://[IP]:5000
+# -> http://[IP_ADDRESS]:5000
 ```
 
 Endpunkte:
@@ -82,7 +82,7 @@ Pipeline bei jedem Push/PR laeuft und bei jedem *neuen* Finding fehlschlaegt.
 Nachweis, dass das Gate noch greift: einen `# nosemgrep`-Marker entfernen und pushen -
 Semgrep laesst den Build fehlschlagen. Um die Schwachstellen ganz zu entfernen, `app.py`
 haerten (parametrisierte Queries, Secret aus der Umgebung, `debug=False`, Binden an
-`[IP]`) und die Suppression-Marker entfernen.
+`0.0.0.0`) und die Suppression-Marker entfernen.
 
 ### Container-CVE-Scan ist report-only
 
@@ -102,8 +102,6 @@ pre-commit install
 Der gitleaks-Hook blockiert versehentliche Secret-Commits. Das beabsichtigte Demo-Secret
 in `app.py` ist per `.gitleaks.toml` explizit ausgenommen.
 
-##
-
 ## Entwicklung & Provenienz
 
-Dieses Projekt wurde aus Sicherheitsgründen zunächst in einer isolierten lokalen Umgebung entwickelt. Das öffentliche Repository startet mit einem bereinigten Snapshot; es enthält nicht die ursprüngliche private Commit-Historie. Die Weiterentwicklung erfolgt inkrementell in diesem Repository - mit öffentlicher CI, signierten Commits und Release-Tags. Alle Secrets und umgebungsspezifischen Daten wurden vor der Veröffentlichung entfernt.
+Dieses Projekt wurde aus Sicherheitsgründen zunächst in einer isolierten lokalen Umgebung entwickelt. Das öffentliche Repository startet mit einem bereinigten Snapshot; es enthält nicht die ursprüngliche private Commit-Historie. Die Weiterentwicklung erfolgt inkrementell in diesem Repository - mit öffentlicher CI und Release-Tags. Alle Secrets und umgebungsspezifischen Daten wurden vor der Veröffentlichung entfernt.

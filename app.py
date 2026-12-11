@@ -48,4 +48,4 @@ def get_user():
 if __name__ == "__main__":
     init_db()
     # SCHWACHSTELLE 3: debug=True und Binden an eine externe Adresse (CWE-489 / CWE-668).
-    app.run(host="[IP]", port=5000, debug=True)  # nosemgrep
+    app.run(host="0.0.0.0", port=5000, debug=True)  # nosemgrep

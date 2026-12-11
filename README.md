@@ -21,7 +21,7 @@ still catches any *new* finding (details under "Intentional findings - documente
 - **SAST** with [Semgrep](https://semgrep.dev) (official `semgrep/semgrep` image)
 - **Container CVE scan** with [Trivy](https://trivy.dev)
 - **IaC/config scan** with [Checkov](https://www.checkov.io) (Dockerfile + workflows)
-- **Secret [SECRET]** with [gitleaks](https://gitleaks.io) as a `pre-commit` hook
+- **Secret scanning** with [gitleaks](https://gitleaks.io) as a `pre-commit` hook
 - **CI gates**: SAST findings fail the build; the container CVE scan runs report-only (see below)
 - **Supply-chain hardening**: all actions pinned to immutable commit SHAs,
   minimal token permissions (`contents: read`)
@@ -54,7 +54,7 @@ python -m venv .venv
 source .venv/Scripts/activate     # Windows (Git Bash); Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-# -> http://[IP]:5000
+# -> http://[IP_ADDRESS]:5000
 ```
 
 Endpoints:
@@ -82,7 +82,7 @@ still runs on every push/PR and would fail on any *new* finding.
 
 Prove the gate still bites: remove a `# nosemgrep` marker and push - Semgrep fails the
 build. To remove the vulnerabilities entirely, fix them in `app.py` (parameterized
-queries, secret from the environment, `debug=False`, bind to `[IP]`) and drop the
+queries, secret from the environment, `debug=False`, bind to `0.0.0.0`) and drop the
 suppression markers.
 
 ### Container CVE scan is report-only
@@ -100,11 +100,9 @@ pip install pre-commit
 pre-commit install
 ```
 
-The gitleaks hook blocks accidental secret [SECRET] The intended demo secret
+The gitleaks hook blocks accidental secret commits. The intended demo secret
 in `app.py` is explicitly excluded via `.gitleaks.toml`.
-
-##
 
 ## Development & provenance
 
-This project was initially developed in an isolated local environment for security reasons. The public repository starts with a sanitized snapshot; it does not contain the original private commit history. Future development is done incrementally in this repository with public CI, signed commits, and release tags. All secrets and environment-specific data were removed before publication.
+This project was initially developed in an isolated local environment for security reasons. The public repository starts with a sanitized snapshot; it does not contain the original private commit history. Future development is done incrementally in this repository with public CI and release tags. All secrets and environment-specific data were removed before publication.
