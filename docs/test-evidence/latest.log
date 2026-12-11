@@ -1,6 +1,6 @@
 # test-evidence raw log
 repo: devsecops-showcase
-run_at: 2026-12-10T22:22:56+0100
+run_at: 2026-12-11T15:08:05+0100
 command: <hermes-root>\devsecops-showcase\.venv\Scripts\python.exe -m py_compile app.py
 cwd: <hermes-root>\devsecops-showcase
 os: Windows-11-10.0.26300-SP0

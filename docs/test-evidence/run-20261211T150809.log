@@ -1,0 +1,12 @@
+# test-evidence raw log
+repo: devsecops-showcase
+run_at: 2026-12-11T15:08:05+0100
+command: <hermes-root>\devsecops-showcase\.venv\Scripts\python.exe -m py_compile app.py
+cwd: <hermes-root>\devsecops-showcase
+os: Windows-11-10.0.26300-SP0
+python: 3.14.9
+exit_code: 0
+duration_s: 0.2
+status: pass
+------------------------------------------------------------
+

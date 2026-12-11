@@ -4,16 +4,16 @@
 
 ## Metadaten
 
-- **Lauf (CET):** 2026-12-10T22:22:56+0100
+- **Lauf (CET):** 2026-12-11T15:08:05+0100
 - **Testbefehl:** `<hermes-root>\devsecops-showcase\.venv\Scripts\python.exe -m py_compile app.py`
-- **Commit:** `d63890ff59453c323798edc9db25076d73964ebb` (main)
-- **Commit-Zeitstempel:** 2026-12-10T21:14:08+01:00
-- **Working tree dirty:** ja
+- **Commit:** `a33a49592b7fc6d10f770db7d1ebe76290e0f29a` (main)
+- **Commit-Zeitstempel:** 2026-12-11T14:10:19+01:00
+- **Working tree dirty:** nein
 - **Status:** `pass`
 - **Exit-Code:** 0
 - **Dauer:** 0.2 s
-- **Roh-Log:** `run-20261210T222300.log` (369 bytes)
-- **SHA256 (Log):** `0d947968bd2d79db6b1975924fea73fb035680f2d5f975d57f8790f74c2d69d1`
+- **Roh-Log:** `run-20261211T150809.log` (369 bytes)
+- **SHA256 (Log):** `a28cb9481173c619544d02d4cf3a3349bb65b623e8fe6b401e1f51e1dddaa257`
 - **Anmerkung:** SAST/IaC/Container-Scan laeuft in GitHub Actions (semgrep --config auto --error, trivy, checkov).
 
 ## Integrität
