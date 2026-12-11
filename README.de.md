@@ -11,7 +11,7 @@ dokumentierte Ausnahmen (`# nosemgrep`) deklariert, damit die CI **gruen** bleib
 Scanner läuft weiter und blockiert jedes *neue* Finding (Details unter
 "Bewusste Findings - dokumentierte Ausnahmen").
 
-> **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und ein
+> **Status: Demonstrations-Repository.** **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und ein
 > Dummy-Secret. Die Anwendung nur lokal ausführen - niemals produktiv einsetzen oder
 > öffentlich erreichbar deployen.
 

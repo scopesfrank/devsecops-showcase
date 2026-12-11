@@ -12,7 +12,7 @@ finds the gaps -> the gate blocks the merge. The three intentional vulnerabiliti
 declared as documented suppressions (`# nosemgrep`), so CI stays **green** while the pipeline
 still catches any *new* finding (details under "Intentional findings - documented suppressions").
 
-> **For learning and demonstration purposes only.** Contains intentional security
+> **Status: demonstration repository.** **For learning and demonstration purposes only.** Contains intentional security
 > vulnerabilities and a dummy secret. Run the application locally only - never use it in
 > production or deploy it publicly reachable.
 
