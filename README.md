@@ -54,7 +54,7 @@ python -m venv .venv
 source .venv/Scripts/activate     # Windows (Git Bash); Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-# -> http://[IP_ADDRESS]:5000
+# -> http://localhost:5000
 ```
 
 Endpoints:
