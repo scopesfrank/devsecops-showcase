@@ -39,8 +39,8 @@ Verifiziert: `/user?name=' OR '1'='1` liefert alle Zeilen (inkl. `admin`).
   Checkov (Dockerfile + GitHub Actions). Alle Actions auf Commit-SHAs gepinnt.
 - `.pre-commit-config.yaml`: gitleaks (Secret-Scanning). Lokal aktivieren mit
   `pip install pre-commit && pre-commit install`. Hinweis: der Hook baut gitleaks per Go;
-  auf Systemen ohne Go-Toolchain laeuft er nicht - dort `git commit --no-verify` nutzen
-  oder gitleaks als System-Binary einbinden.
+  auf Systemen ohne Go-Toolchain laeuft er nicht - dort gitleaks als System-Binary
+  einbinden (oder Go installieren); den Hook bitte nicht umgehen.
 - `.gitleaks.toml`: nimmt das beabsichtigte Demo-Secret vom Scan aus.
 - `Dockerfile`: bewusst älteres Base-Image (`python:3.9-slim`) für reproduzierbare CVE-Scans;
   gehaertet gegenueber der Demo-Version (nicht-root `USER`, `HEALTHCHECK`).

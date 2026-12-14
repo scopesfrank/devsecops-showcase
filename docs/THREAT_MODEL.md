@@ -9,7 +9,7 @@ weaknesses and how the pipeline is meant to catch them.
 |---|---|---|---|
 | V1 | Hardcoded secret in `app.py` | Secret in source | Semgrep / gitleaks (allowlisted as a demo secret) |
 | V2 | SQL injection in a query | CWE-89 | Semgrep |
-| V3 | `debug=True` / external bind | Misconfiguration | Semgrep / Checkov |
+| V3 | `debug=True` / external bind | Misconfiguration | Semgrep (Checkov covers the Dockerfile / GH-Actions configs) |
 
 ## Assets (mock)
 
@@ -23,4 +23,4 @@ None real. The database is seeded with demo data only.
 ## What the pipeline demonstrates
 
 - Findings fail the build (fail-closed gates: SAST and IaC scan; the container CVE scan is intentionally report-only), so insecure changes cannot merge by accident.
-- Secret scanning runs both in CI and locally (pre-commit).
+- Secret scanning runs locally via the pre-commit hook (gitleaks); the CI runs the SAST, IaC and container scans.

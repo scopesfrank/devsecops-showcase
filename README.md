@@ -80,7 +80,7 @@ The three intentional vulnerabilities (V1-V3) are the *subject* of the demo, not
 accidents. So the SAST gate does not fail on them: the affected code lines in `app.py`
 carry `# nosemgrep` markers with a justification (V2/V3), and the demo secret is excluded
 from the secret scan via the gitleaks allowlist (V1). That keeps CI **green** while the
-pipeline still runs on every push/PR and would fail on any *new* finding.
+pipeline still runs on every push to main/feature branches and every PR to main, and would fail on any *new* finding.
 
 Prove the gate still bites: remove a `# nosemgrep` marker and push - Semgrep fails the
 build. To remove the vulnerabilities entirely, fix them in `app.py` (parameterized

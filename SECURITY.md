@@ -19,7 +19,7 @@ configuration itself), please report it privately via
 
 ## Intent of the pipeline
 
-The CI runs the scanners on every push/PR. The SAST gate (Semgrep) fails the build on any
+The CI runs the scanners on pushes to main/feature branches and PRs to main. The SAST gate (Semgrep) fails the build on any
 finding that is not a documented `# nosemgrep` suppression. The container CVE scan (Trivy)
 is report-only: the intentionally outdated base image would otherwise keep the build
 permanently red. See the README ("Intentional findings - documented suppressions").

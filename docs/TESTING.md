@@ -24,8 +24,9 @@ pre-commit run gitleaks --all-files
 
 ## Expected result
 
-Locally, `semgrep --config auto app.py` reports the by-design issues; in CI those lines
-carry documented `# nosemgrep` markers, so the SAST gate is green (but still fails on any
+Locally, `semgrep --config auto app.py` reports the by-design issues; in CI the affected
+code lines carry documented `# nosemgrep` markers (V2/V3) and the demo secret is excluded
+via the gitleaks allowlist (V1), so the SAST gate is green (but still fails on any
 *new* finding). The container CVE scan (Trivy) is report-only and prints the CVEs of the
 intentionally outdated image to the job log. See the README
 ("Intentional findings - documented suppressions").
