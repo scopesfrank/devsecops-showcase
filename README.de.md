@@ -4,12 +4,14 @@
 
 [![DevSecOps Security Pipeline](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml/badge.svg)](https://github.com/scopesfrank/devsecops-showcase/actions/workflows/security-scan.yml)
 
+Doku: [Architektur](docs/ARCHITECTURE.md) · [Threat Model](docs/THREAT_MODEL.md) · [Testing](docs/TESTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+
 Absichtlich **verwundbare** Flask-Demo-App mit einer vollständigen Security-Pipeline.
 Das Repo zeigt den DevSecOps-Loop end-to-end: verwundbare Anwendung -> Pipeline findet
 die Lücken -> Gate blockiert den Merge. Die drei bewussten Schwachstellen sind als
-dokumentierte Ausnahmen (`# nosemgrep`) deklariert, damit die CI **gruen** bleibt - der
-Scanner läuft weiter und blockiert jedes *neue* Finding (Details unter
-"Bewusste Findings - dokumentierte Ausnahmen").
+dokumentierte Ausnahmen deklariert (V2/V3 per `# nosemgrep`, V1 über die
+gitleaks-Allowlist), damit die CI **gruen** bleibt - der Scanner läuft weiter und
+blockiert jedes *neue* Finding (Details unter "Bewusste Findings - dokumentierte Ausnahmen").
 
 > **Status: Demonstrations-Repository.** **Nur für Lern- und Demonstrationszwecke.** Enthält bewusst Sicherheitslücken und ein
 > Dummy-Secret. Die Anwendung nur lokal ausführen - niemals produktiv einsetzen oder
@@ -53,7 +55,7 @@ python -m venv .venv
 source .venv/Scripts/activate     # Windows (Git Bash); Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-# -> http://[IP_ADDRESS]:5000
+# -> http://localhost:5000
 ```
 
 Endpunkte:
@@ -75,9 +77,10 @@ Tags) - das verhindert Tag-Mutation-Angriffe auf die CI-Kette.
 ## Bewusste Findings - dokumentierte Ausnahmen
 
 Die drei bewussten Schwachstellen (V1-V3) sind das *Thema* der Demo, keine Versehen.
-Deshalb laesst das SAST-Gate sie nicht fehlschlagen: die betroffenen Zeilen in `app.py`
-tragen `# nosemgrep`-Marker mit Begruendung. So bleibt die CI **gruen**, waehrend die
-Pipeline bei jedem Push/PR laeuft und bei jedem *neuen* Finding fehlschlaegt.
+Deshalb laesst das SAST-Gate sie nicht fehlschlagen: die betroffenen Code-Zeilen in
+`app.py` tragen `# nosemgrep`-Marker mit Begruendung (V2/V3), das Demo-Secret ist per
+gitleaks-Allowlist vom Secret-Scan ausgenommen (V1). So bleibt die CI **gruen**, waehrend
+die Pipeline bei jedem Push/PR laeuft und bei jedem *neuen* Finding fehlschlaegt.
 
 Nachweis, dass das Gate noch greift: einen `# nosemgrep`-Marker entfernen und pushen -
 Semgrep laesst den Build fehlschlagen. Um die Schwachstellen ganz zu entfernen, `app.py`
@@ -88,7 +91,8 @@ haerten (parametrisierte Queries, Secret aus der Umgebung, `debug=False`, Binden
 
 Das Basis-Image (`python:3.9-slim`) und die gepinnten Alt-Abhaengigkeiten sind bewusst
 veraltet, um reproduzierbar CVEs zu erzeugen - das ist Teil der Demo. Das Trivy-Gate ist
-daher **report-only** (`exit-code: 0`): es schreibt jede CVE ins Job-Log, laesst den Build
+daher **report-only** (`exit-code: 0`): es schreibt die gefundenen CVEs (CRITICAL/HIGH,
+nur Findings mit verfuegbarem Fix) ins Job-Log, laesst den Build
 aber nicht fehlschlagen. Harter Merge-Blocker ist der SAST-Job (Semgrep), der bei jedem
 Finding fehlschlaegt, das keine dokumentierte Ausnahme ist.
 
@@ -104,4 +108,4 @@ in `app.py` ist per `.gitleaks.toml` explizit ausgenommen.
 
 ## Entwicklung & Provenienz
 
-Dieses Projekt wurde aus Sicherheitsgründen zunächst in einer isolierten lokalen Umgebung entwickelt. Das öffentliche Repository startet mit einem bereinigten Snapshot; es enthält nicht die ursprüngliche private Commit-Historie. Die Weiterentwicklung erfolgt inkrementell in diesem Repository - mit öffentlicher CI und Release-Tags. Alle Secrets und umgebungsspezifischen Daten wurden vor der Veröffentlichung entfernt.
+Dieses Projekt wurde aus Sicherheitsgründen zunächst in einer isolierten lokalen Umgebung entwickelt. Das öffentliche Repository startet mit einem bereinigten Snapshot; es enthält nicht die ursprüngliche private Commit-Historie. Die Weiterentwicklung erfolgt inkrementell in diesem Repository - mit öffentlicher CI und Release-Tags. Alle Secrets und Zugangsdaten wurden vor der Veröffentlichung entfernt; absolute lokale Pfade sind sanitisiert.

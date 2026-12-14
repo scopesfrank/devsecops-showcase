@@ -9,8 +9,9 @@ Docs: [architecture](docs/ARCHITECTURE.md) · [threat model](docs/THREAT_MODEL.m
 An intentionally **vulnerable** Flask demo app with a complete security pipeline.
 The repo demonstrates the DevSecOps loop end-to-end: vulnerable application -> the pipeline
 finds the gaps -> the gate blocks the merge. The three intentional vulnerabilities are
-declared as documented suppressions (`# nosemgrep`), so CI stays **green** while the pipeline
-still catches any *new* finding (details under "Intentional findings - documented suppressions").
+declared as documented suppressions (V2/V3 via `# nosemgrep` markers, V1 via the gitleaks
+allowlist), so CI stays **green** while the pipeline still catches any *new* finding
+(details under "Intentional findings - documented suppressions").
 
 > **Status: demonstration repository.** **For learning and demonstration purposes only.** Contains intentional security
 > vulnerabilities and a dummy secret. Run the application locally only - never use it in
@@ -76,9 +77,10 @@ tags) - this prevents tag-mutation attacks on the CI chain.
 ## Intentional findings - documented suppressions
 
 The three intentional vulnerabilities (V1-V3) are the *subject* of the demo, not
-accidents. So the SAST gate does not fail on them: the affected lines in `app.py` carry
-`# nosemgrep` markers with a justification. That keeps CI **green** while the pipeline
-still runs on every push/PR and would fail on any *new* finding.
+accidents. So the SAST gate does not fail on them: the affected code lines in `app.py`
+carry `# nosemgrep` markers with a justification (V2/V3), and the demo secret is excluded
+from the secret scan via the gitleaks allowlist (V1). That keeps CI **green** while the
+pipeline still runs on every push/PR and would fail on any *new* finding.
 
 Prove the gate still bites: remove a `# nosemgrep` marker and push - Semgrep fails the
 build. To remove the vulnerabilities entirely, fix them in `app.py` (parameterized
@@ -89,7 +91,8 @@ suppression markers.
 
 The base image (`python:3.9-slim`) and the pinned old dependencies are intentionally
 outdated to produce reproducible CVE findings - that is part of the demo. The Trivy gate
-is therefore **report-only** (`exit-code: 0`): it prints every CVE to the job log but does
+is therefore **report-only** (`exit-code: 0`): it prints the CVEs it reports (CRITICAL/HIGH,
+only findings with an available fix) to the job log but does
 not fail the build. The hard merge gate is the SAST job (Semgrep), which fails on any
 finding that is not a documented suppression.
 
@@ -105,4 +108,4 @@ in `app.py` is explicitly excluded via `.gitleaks.toml`.
 
 ## Development & provenance
 
-This project was initially developed in an isolated local environment for security reasons. The public repository starts with a sanitized snapshot; it does not contain the original private commit history. Future development is done incrementally in this repository with public CI and release tags. All secrets and environment-specific data were removed before publication.
+This project was initially developed in an isolated local environment for security reasons. The public repository starts with a sanitized snapshot; it does not contain the original private commit history. Future development is done incrementally in this repository with public CI and release tags. All secrets and credentials were removed before publication; absolute local paths are sanitized.

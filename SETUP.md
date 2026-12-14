@@ -15,7 +15,7 @@ python -m venv .venv
 source .venv/Scripts/activate     # Windows (Git Bash); Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-# -> http://[IP_ADDRESS]:5000
+# -> http://localhost:5000
 ```
 
 Endpunkte:
@@ -48,5 +48,5 @@ Verifiziert: `/user?name=' OR '1'='1` liefert alle Zeilen (inkl. `admin`).
 
 ## Hinweis zu den Abhängigkeiten
 
-`requirements.txt` pinnt bewusst alte Versionen (Flask 2.0.1 / Werkzeug 2.2.2), damit der
+`requirements.txt` pinnt bewusst aeltere Versionen (Flask 2.3.3 / Werkzeug 2.3.8, 2.x-Linie), damit der
 Container-Scan reproduzierbar CVEs findet. Das ist Teil der Demo, kein Versehen.

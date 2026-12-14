@@ -22,5 +22,5 @@ None real. The database is seeded with demo data only.
 
 ## What the pipeline demonstrates
 
-- Findings fail the build (fail-closed gates), so insecure changes cannot merge by accident.
+- Findings fail the build (fail-closed gates: SAST and IaC scan; the container CVE scan is intentionally report-only), so insecure changes cannot merge by accident.
 - Secret scanning runs both in CI and locally (pre-commit).
