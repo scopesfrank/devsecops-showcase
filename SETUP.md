@@ -42,7 +42,7 @@ Verifiziert: `/user?name=' OR '1'='1` liefert alle Zeilen (inkl. `admin`).
   auf Systemen ohne Go-Toolchain laeuft er nicht - dort gitleaks als System-Binary
   einbinden (oder Go installieren); den Hook bitte nicht umgehen.
 - `.gitleaks.toml`: nimmt das beabsichtigte Demo-Secret vom Scan aus.
-- `Dockerfile`: bewusst älteres Base-Image (`python:3.9-slim`) für reproduzierbare CVE-Scans;
+- `Dockerfile`: `python:3.13-slim` (Dependabot) plus gepinnte Alt-Deps (`Flask==2.3.3`, `Werkzeug==2.3.8`) als reproduzierbares CVE-Material;
   gehaertet gegenueber der Demo-Version (nicht-root `USER`, `HEALTHCHECK`).
 - `.github/dependabot.yml`: `cooldown: default-days: 7` je Ökosystem (Supply-Chain-Haertung).
 

@@ -32,7 +32,7 @@ blockiert jedes *neue* Finding (Details unter "Bewusste Findings - dokumentierte
 ```
 app.py                                  # absichtlich verwundbare Flask-App
 requirements.txt
-Dockerfile                              # bewusst älteres Base-Image (CVE-Material)
+Dockerfile                              # python:3.13-slim; CVE-Material aus gepinnten Alt-Deps
 .github/workflows/security-scan.yml     # Semgrep + Trivy + Checkov
 .pre-commit-config.yaml                 # gitleaks
 .gitleaks.toml                          # Allowlist für das Demo-Secret
@@ -89,12 +89,13 @@ haerten (parametrisierte Queries, Secret aus der Umgebung, `debug=False`, Binden
 
 ### Container-CVE-Scan ist report-only
 
-Das Basis-Image (`python:3.9-slim`) und die gepinnten Alt-Abhaengigkeiten sind bewusst
-veraltet, um reproduzierbar CVEs zu erzeugen - das ist Teil der Demo. Das Trivy-Gate ist
-daher **report-only** (`exit-code: 0`): es schreibt die gefundenen CVEs (CRITICAL/HIGH,
-nur Findings mit verfuegbarem Fix) ins Job-Log, laesst den Build
-aber nicht fehlschlagen. Harter Merge-Blocker ist der SAST-Job (Semgrep), der bei jedem
-Finding fehlschlaegt, das keine dokumentierte Ausnahme ist.
+Die gepinnten Alt-Abhaengigkeiten (`Flask==2.3.3`, `Werkzeug==2.3.8`) sind bewusst
+veraltet, um reproduzierbar CVEs zu erzeugen - das ist Teil der Demo; das Basis-Image
+(`python:3.13-slim`) wurde per Dependabot aktualisiert (Commit `6b20221`). Das Trivy-Gate
+ist daher **report-only** (`exit-code: 0`): es schreibt die gefundenen CVEs (CRITICAL/HIGH,
+nur Findings mit verfuegbarem Fix) ins Job-Log, laesst den Build aber nicht fehlschlagen.
+Harte Merge-Blocker sind der SAST-Job (Semgrep) und der IaC-Job (Checkov, `soft_fail: false`);
+beide schlagen bei jedem Finding fehl, das keine dokumentierte Ausnahme ist.
 
 ## pre-commit (lokal)
 

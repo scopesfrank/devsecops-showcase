@@ -22,7 +22,5 @@ commit history - see "Development & provenance" in the README.
 - `app.py` - a deliberately vulnerable Flask application (V1 hardcoded secret, V2 SQL injection,
   V3 debug mode / external bind) used as a scanner target.
 - A CI security pipeline (`.github/workflows/security-scan.yml`) running **Semgrep**, **Trivy**
-  and **Checkov**. The intentional findings are documented suppressions (V2/V3 via
-  `# nosemgrep`; V1 via the gitleaks allowlist), so the pipeline is green while the gate
-  still fails on any *new* finding.
+  and **Checkov**, with gates set to fail the build on findings (red by design).
 - A `gitleaks` pre-commit hook (`.pre-commit-config.yaml`, `.gitleaks.toml`).

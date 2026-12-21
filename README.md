@@ -32,7 +32,7 @@ allowlist), so CI stays **green** while the pipeline still catches any *new* fin
 ```
 app.py                                  # intentionally vulnerable Flask app
 requirements.txt
-Dockerfile                              # deliberately older base image (CVE material)
+Dockerfile                              # python:3.13-slim; CVE material from pinned old deps
 .github/workflows/security-scan.yml     # Semgrep + Trivy + Checkov
 .pre-commit-config.yaml                 # gitleaks
 .gitleaks.toml                          # allowlist for the demo secret
@@ -89,12 +89,13 @@ suppression markers.
 
 ### Container CVE scan is report-only
 
-The base image (`python:3.9-slim`) and the pinned old dependencies are intentionally
-outdated to produce reproducible CVE findings - that is part of the demo. The Trivy gate
-is therefore **report-only** (`exit-code: 0`): it prints the CVEs it reports (CRITICAL/HIGH,
-only findings with an available fix) to the job log but does
-not fail the build. The hard merge gate is the SAST job (Semgrep), which fails on any
-finding that is not a documented suppression.
+The pinned old dependencies (`Flask==2.3.3`, `Werkzeug==2.3.8`) are intentionally left
+outdated to produce reproducible CVE findings - that is part of the demo; the base image
+(`python:3.13-slim`) was bumped by Dependabot (commit `6b20221`). The Trivy gate is
+therefore **report-only** (`exit-code: 0`): it prints the CVEs it reports (CRITICAL/HIGH,
+only findings with an available fix) to the job log but does not fail the build. The hard
+merge gates are the SAST job (Semgrep) and the IaC job (Checkov, `soft_fail: false`); both
+fail on any finding that is not a documented suppression.
 
 ## pre-commit (local)
 

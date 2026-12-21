@@ -13,11 +13,13 @@ repo is the CI/CD security configuration around it.
   - **Semgrep** - SAST (source).
   - **Trivy** - container / dependency vulnerabilities.
   - **Checkov** - infrastructure-as-code configuration.
-  The SAST gate fails the job on any finding (exit code 1, no soft-fail); the intentional
+  The SAST gate fails the job on any finding (exit code 1, no soft-fail), and the IaC gate
+  (Checkov, `soft_fail: false`) blocks on any finding too; the intentional
   findings are documented suppressions (V2/V3 via `# nosemgrep`; V1's demo secret via the
   gitleaks allowlist). The container
-  CVE scan (Trivy) is **report-only** - the intentionally outdated base image would
-  otherwise keep the build permanently red.
+  CVE scan (Trivy) is **report-only** - the base image is `python:3.13-slim` (Dependabot),
+  only the pinned old dependencies (`Flask==2.3.3`, `Werkzeug==2.3.8`) are outdated and
+  would otherwise keep the build permanently red.
 - **Pre-commit** (`.pre-commit-config.yaml`, `.gitleaks.toml`): a `gitleaks` secret scan before commit.
 
 ## Flow

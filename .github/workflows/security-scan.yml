@@ -36,10 +36,10 @@ jobs:
       - name: Build Docker Image
         run: docker build -t devsecops-test-app:${{ github.sha }} .
 
-      # Report-only: die bewusst veraltete Basis (python:3.9-slim) + gepinnte Alt-Deps
-      # liefern reproduzierbar CVEs (CVE-Material der Demo). Ein hartes Gate wuerde den
-      # Build dauerhaft rot halten. Trivy laeuft weiter und zeigt alle CVEs im Log;
-      # der harte Merge-Blocker ist der SAST-Job (Semgrep). Details: README.
+      # Report-only: die gepinnten Alt-Deps liefern reproduzierbar CVEs (CVE-Material
+      # der Demo). Ein hartes Gate wuerde den Build dauerhaft rot halten. Trivy laeuft
+      # weiter und zeigt alle CVEs im Log. Harte Merge-Blocker sind der SAST-Job
+      # (Semgrep) und der IaC-Job (Checkov, soft_fail: false). Details: README.
       - name: Run Trivy Vulnerability Scanner
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # 0.36.0
         with:

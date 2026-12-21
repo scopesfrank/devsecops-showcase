@@ -1,4 +1,4 @@
-# Absichtlich älteres Base-Image für spätere CVE-Scans (Tag 12/13)
+# Base-Image python:3.13-slim (Dependabot); CVE-Material aus gepinnten Alt-Deps (Flask 2.3.3 / Werkzeug 2.3.8)
 FROM python:3.13-slim
 
 WORKDIR /app
