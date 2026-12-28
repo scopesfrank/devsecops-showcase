@@ -59,3 +59,20 @@ jobs:
           framework: dockerfile,github_actions
           output_format: cli
           soft_fail: false
+
+  # --- Job 3: App-Tests (pytest) ---
+  # Kein Gate fuer die Security-Scanner, sondern Regressionsschutz fuer das
+  # dokumentierte Verhalten von app.py (inkl. der drei bewussten Schwachstellen).
+  # Laeuft ohne zusaetzliche Actions; die Runner-Python reicht aus.
+  tests:
+    name: Tests (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt pytest
+
+      - name: Run pytest
+        run: python3 -m pytest tests/test_app.py -q

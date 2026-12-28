@@ -33,7 +33,8 @@ blockiert jedes *neue* Finding (Details unter "Bewusste Findings - dokumentierte
 app.py                                  # absichtlich verwundbare Flask-App
 requirements.txt
 Dockerfile                              # python:3.13-slim; CVE-Material aus gepinnten Alt-Deps
-.github/workflows/security-scan.yml     # Semgrep + Trivy + Checkov
+.github/workflows/security-scan.yml     # Semgrep + Trivy + Checkov + pytest
+tests/test_app.py                       # App-Tests (pytest)
 .pre-commit-config.yaml                 # gitleaks
 .gitleaks.toml                          # Allowlist für das Demo-Secret
 ```
@@ -66,10 +67,11 @@ Endpunkte:
 ## Pipeline
 
 `.github/workflows/security-scan.yml` laeuft bei Push auf `main`/`feature/*` und bei
-Pull Requests gegen `main`. Zwei Jobs:
+Pull Requests gegen `main`. Drei Jobs:
 
 1. **SAST (Semgrep)** - `semgrep scan --config auto --error`
 2. **Container & IaC (Trivy, Checkov)** - Docker-Build, Image-CVE-Scan (report-only), IaC-Scan
+3. **Tests (pytest)** - `python3 -m pytest tests/test_app.py -q`
 
 Alle Drittanbieter-Actions sind auf Commit-SHAs gepinnt (kein `@master`, keine beweglichen
 Tags) - das verhindert Tag-Mutation-Angriffe auf die CI-Kette.

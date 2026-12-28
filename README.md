@@ -33,7 +33,8 @@ allowlist), so CI stays **green** while the pipeline still catches any *new* fin
 app.py                                  # intentionally vulnerable Flask app
 requirements.txt
 Dockerfile                              # python:3.13-slim; CVE material from pinned old deps
-.github/workflows/security-scan.yml     # Semgrep + Trivy + Checkov
+.github/workflows/security-scan.yml     # Semgrep + Trivy + Checkov + pytest
+tests/test_app.py                       # app tests (pytest)
 .pre-commit-config.yaml                 # gitleaks
 .gitleaks.toml                          # allowlist for the demo secret
 ```
@@ -66,10 +67,11 @@ Endpoints:
 ## Pipeline
 
 `.github/workflows/security-scan.yml` runs on push to `main`/`feature/*` and on
-pull requests against `main`. Two jobs:
+pull requests against `main`. Three jobs:
 
 1. **SAST (Semgrep)** - `semgrep scan --config auto --error`
 2. **Container & IaC (Trivy, Checkov)** - Docker build, image CVE scan (report-only), IaC scan
+3. **Tests (pytest)** - `python3 -m pytest tests/test_app.py -q`
 
 All third-party actions are pinned to commit SHAs (no `@master`, no movable
 tags) - this prevents tag-mutation attacks on the CI chain.
