@@ -1,5 +1,5 @@
 # Base-Image python:3.13-slim (Dependabot); CVE-Material aus gepinnten Alt-Deps (Flask 2.3.3 / Werkzeug 2.3.8)
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
